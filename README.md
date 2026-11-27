@@ -24,6 +24,8 @@ WordPress 6.5+, PHP 7.4+. Nothing changes in HikaShop itself.
 
 ## API
 
+The full reference, with bodies, records and webhook signatures: [docs/API.md](docs/API.md).
+
 Base URL: shown in the plugin settings (`https://<site>/hikashop-<platform>/v1`, or
 `/index.php/...` on Joomla without URL rewriting, or `/wp-json/...` on WordPress).
 Auth: `X-Api-Key: <key>` or `Authorization: Bearer <key>`, the key of the plugin settings.
