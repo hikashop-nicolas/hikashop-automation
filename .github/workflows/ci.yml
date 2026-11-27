@@ -31,6 +31,7 @@ jobs:
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: dist/wp/hikashop-zapier
+          slug: hikashop-zapier
           include-experimental: true
           include-low-severity-errors: true
           include-low-severity-warnings: true
@@ -40,6 +41,7 @@ jobs:
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: dist/wp/hikashop-make
+          slug: hikashop-make
           include-experimental: true
           include-low-severity-errors: true
           include-low-severity-warnings: true
@@ -49,6 +51,7 @@ jobs:
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: dist/wp/hikashop-n8n
+          slug: hikashop-n8n
           include-experimental: true
           include-low-severity-errors: true
           include-low-severity-warnings: true
