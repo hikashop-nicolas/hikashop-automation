@@ -120,7 +120,7 @@ class PlgSystemHikashopautomation extends CMSPlugin {
 		} catch (\Throwable $e) {
 			unset($e);
 		}
-		$form->setFieldAttribute('endpoint_note', 'description', JoomlaPlatform::settingsHtml($rows));
+		$form->setFieldAttribute('endpoint_note', 'description', JoomlaPlatform::settingsHtml($rows), 'params');
 	}
 
 	/** An empty API key gets a new one on save. */
