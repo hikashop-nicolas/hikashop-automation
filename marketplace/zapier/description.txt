@@ -15,11 +15,13 @@
 		<li>Customers created from Typeform, Google Forms or your CRM.</li>
 	</ul>
 
+	<span class="blue_title">Beta access on Zapier</span>
+	<p>The HikaShop app is in beta on Zapier: it is not listed in Zapier's app directory yet. <a href="https://www.hikashop.com/contact">Contact us</a> to get the invitation link that adds it to your Zapier account, then install this plugin on your shop and connect it.</p>
+
 	<span class="blue_title">Features</span>
 	<ul>
 		<li>7 instant triggers: new order, order paid, order status changed (optionally to one status only), new customer, new product, product low stock and new coupon. Your shop sends them to Zapier the moment they happen.</li>
 		<li>6 actions: create a product, update the stock of a product or variant (set, add or subtract), update its price, change the status of an order (with or without the email to the customer), create or update a customer with their address, and create a coupon.</li>
-		<li>4 searches: find an order, a product, a customer or a coupon, and create the customer or the product when it is not found.</li>
 		<li>Each trigger gives the whole record: the order with its customer, addresses, products, totals and a link to it in your backend.</li>
 		<li>Connected in one minute: copy the API URL and the API key of the plugin settings into Zapier.</li>
 		<li>Sent after the page is shown, so the checkout is not slowed down, and tried again for up to 12 hours if Zapier cannot be reached.</li>

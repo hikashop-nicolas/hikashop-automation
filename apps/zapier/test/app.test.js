@@ -49,6 +49,8 @@ describe('triggers', () => {
   });
 });
 
+const searches = require('../searches');
+
 describe('creates and searches', () => {
   const code = `ZAP-${run}`;
   let product;
@@ -58,7 +60,7 @@ describe('creates and searches', () => {
     expect(product.price).toBe(9.5);
   });
   it('find_product', async () => {
-    const rows = await call(App.searches.find_product.operation.perform, { code });
+    const rows = await call(searches.find_product.operation.perform, { code });
     expect(rows[0].id).toBe(product.id);
   });
   it('update_stock by code and by id', async () => {
@@ -78,13 +80,13 @@ describe('creates and searches', () => {
   it('upsert_customer then find_customer', async () => {
     const c = await call(App.creates.upsert_customer.operation.perform, { email, first_name: 'Zap', last_name: 'Test', country: 'FR' });
     expect(c.created).toBe(true);
-    const rows = await call(App.searches.find_customer.operation.perform, { email });
+    const rows = await call(searches.find_customer.operation.perform, { email });
     expect(rows[0].id).toBe(c.id);
   });
   it('create_coupon then find_coupon', async () => {
     const cp = await call(App.creates.create_coupon.operation.perform, { code: `ZAP${run}`, kind: 'percent', value: 15, ends_at: '2027-01-31T00:00:00Z' });
     expect(cp.value).toBe(15);
-    const rows = await call(App.searches.find_coupon.operation.perform, { code: `ZAP${run}` });
+    const rows = await call(searches.find_coupon.operation.perform, { code: `ZAP${run}` });
     expect(rows[0].id).toBe(cp.id);
   });
   it('change_order_status and find_order', async () => {
@@ -93,7 +95,7 @@ describe('creates and searches', () => {
     const after = await call(App.creates.change_order_status.operation.perform, { order_id: String(order.id), status: target, notify: false, comment: 'Zapier test' });
     expect(after.status).toBe(target);
     await call(App.creates.change_order_status.operation.perform, { order_id: String(order.id), status: order.status });
-    const rows = await call(App.searches.find_order.operation.perform, { search: order.number });
+    const rows = await call(searches.find_order.operation.perform, { search: order.number });
     expect(rows[0].id).toBe(order.id);
   });
 });

@@ -12,6 +12,11 @@ connects [HikaShop](https://www.hikashop.com) to one automation platform:
 Works with every HikaShop edition (Starter, Essential, Business), Joomla 4 to 6 and
 WordPress 6.5+, PHP 7.4+. Nothing changes in HikaShop itself.
 
+**Getting the Zapier app:** the HikaShop app is in beta on Zapier and not listed in Zapier's app
+directory yet. [Contact us](https://www.hikashop.com/contact) for the invitation link that adds it to
+your Zapier account; the user guide is on
+[hikashop.com](https://www.hikashop.com/support/documentation/724-hikashop-zapier).
+
 ## Layout
 
 - `apps/zapier/`: the HikaShop app on Zapier (Platform CLI), see its README. The Make app goes in `apps/make/`.

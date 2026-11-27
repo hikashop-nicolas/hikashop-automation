@@ -7,7 +7,7 @@ same repository (`core/`, `joomla/`, `wordpress/` at its root).
 - **Connection:** API URL + API key, both copied from the plugin settings. The test calls `GET me`, and the connection label is the site name.
 - **Triggers** (REST hooks, instant): New Order, Order Paid, Order Status Changed (optional status), New Customer, New Product, Product Low Stock, New Coupon. Hidden dropdown triggers: order statuses, categories, products, orders.
 - **Actions:** Create Product, Update Product Stock, Update Product Price, Change Order Status, Create or Update Customer, Create Coupon.
-- **Searches:** Find Order, Find Product, Find Customer, Find Coupon. Find or Create is available for customers and products.
+- **Searches** (`searches/`, tested but not registered in 1.0): Find Order, Find Product, Find Customer, Find Coupon, with Find or Create for customers and products. Zapier only accepts a search once it has live Zaps, which need a three-step Zap (a paid Zapier plan); register them again in `index.js` once users run such Zaps.
 
 ## Develop
 
