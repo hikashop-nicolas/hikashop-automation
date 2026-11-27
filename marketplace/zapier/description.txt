@@ -44,6 +44,9 @@
 		<li>No limit of use</li>
 	</ul>
 </div>
+<div id="documentation"><span class="blue_title">Documentation</span>
+	<p>The <a href="https://www.hikashop.com/support/documentation/724-hikashop-zapier">HikaShop for Zapier documentation</a> explains how to install the plugin, connect your shop to Zapier, and what each trigger and action does, with ready-to-use recipes.</p>
+</div>
 <div id="changelog"><span class="blue_title">Changelog</span>
 	<p>The changes of each version are listed on its <a href="https://github.com/hikashop-nicolas/hikashop-automation/releases" target="_blank" rel="noopener">release page</a>.</p>
 </div>

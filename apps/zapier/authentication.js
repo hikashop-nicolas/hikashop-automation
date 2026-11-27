@@ -30,7 +30,7 @@ module.exports = {
       label: 'API Key',
       required: true,
       type: 'password',
-      helpText: 'The **API key** shown in the same settings page. [Where to find it](https://www.hikashop.com/support/documentation/zapier.html)',
+      helpText: 'The **API key** shown in the same settings page. [Where to find it](https://www.hikashop.com/support/documentation/724-hikashop-zapier)',
     },
   ],
   test,
