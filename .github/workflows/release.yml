@@ -1,0 +1,54 @@
+# A tag v<x.y.z> equal to VERSION builds the six packages and publishes them as
+# a GitHub release, with the Joomla update files sites read through
+# releases/latest/download/plg_system_hikashop<platform>.xml. With the SVN
+# secrets set, each WordPress package also goes to its wordpress.org SVN.
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SVN: ${{ secrets.SVN_USERNAME != '' && secrets.SVN_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: The tag is the version
+        run: test "v$(cat VERSION)" = "${GITHUB_REF_NAME}"
+      - name: Check and build
+        run: |
+          php build/check-structure.php
+          composer install --no-interaction --no-progress
+          composer run-script wp-check
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 && exit 0
+          notes=$(awk -v v="$(cat VERSION)" '$0=="= " v " =" {f=1; next} /^= / {f=0} f' wordpress/readme.txt)
+          gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes "${notes:-HikaShop for Zapier, Make and n8n $(cat VERSION)}" \
+            dist/*.zip dist/*.xml dist/SHA256SUMS
+      - name: Deploy to the WordPress.org SVN
+        if: env.HAS_SVN == 'true'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          for n in zapier make n8n; do
+            slug="hikashop-$n"
+            svn checkout -q --depth immediates "https://plugins.svn.wordpress.org/$slug" "svn-$slug" || { echo "no wordpress.org SVN for $slug yet"; continue; }
+            svn update -q --set-depth infinity "svn-$slug/trunk"
+            rsync -a --delete "dist/wp/$slug/" "svn-$slug/trunk/"
+            ( cd "svn-$slug" && svn add -q --force trunk && svn status trunk | awk '/^!/ {print $2}' | xargs -r svn rm -q \
+              && svn cp -q trunk "tags/$(cat ../VERSION)" \
+              && svn commit -q -m "Release $(cat ../VERSION)" --username "$SVN_USERNAME" --password "$SVN_PASSWORD" --non-interactive )
+          done

@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.3', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+      - name: Structure (core, Joomla and WordPress kept apart, every file parses)
+        run: php build/check-structure.php
+      - name: Build the six packages
+        run: php build/build.php
+      - name: Plugin Check's code rules on the WordPress packages, PHP 7.4+ compatibility
+        if: matrix.php == '8.3'
+        run: |
+          composer install --no-interaction --no-progress
+          composer run-script wp-check
+          composer run-script php-compat
+      - name: Plugin Check on hikashop-zapier
+        if: matrix.php == '8.3'
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/wp/hikashop-zapier
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
+      - name: Plugin Check on hikashop-make
+        if: matrix.php == '8.3'
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/wp/hikashop-make
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
+      - name: Plugin Check on hikashop-n8n
+        if: matrix.php == '8.3'
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/wp/hikashop-n8n
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
