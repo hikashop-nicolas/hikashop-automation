@@ -34,5 +34,5 @@ module.exports = {
     },
   ],
   test,
-  connectionLabel: '{{json.site_name}}',
+  connectionLabel: '{{bundle.inputData.site_name}}',
 };
