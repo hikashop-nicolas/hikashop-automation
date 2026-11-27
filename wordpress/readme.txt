@@ -2,7 +2,7 @@
 Contributors: hikashop
 Tags: hikashop, ecommerce, automation, webhooks, integration
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: {__VERSION__}
 License: GPLv2 or later

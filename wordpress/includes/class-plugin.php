@@ -170,7 +170,7 @@ class Plugin {
 }
 
 /**
- * Runs the core's schema SQL through $wpdb, so the tables can be made even before HikaShop is active.
+ * Runs the core's schema SQL through dbDelta, so the tables can be made even before HikaShop is active.
  */
 class Schema_Runner {
 	/**
@@ -181,21 +181,22 @@ class Schema_Runner {
 	private $sql = '';
 
 	/**
-	 * Set the statement.
+	 * Set the statement, in the shape dbDelta reads.
 	 *
 	 * @param string $sql With #__ as the table prefix.
 	 */
 	public function setQuery( $sql ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
 		global $wpdb;
-		$this->sql = str_replace( '#__', $wpdb->prefix, (string) $sql );
-		if ( false !== strpos( $this->sql, 'CREATE TABLE' ) ) {
-			$this->sql = str_replace( 'DEFAULT CHARSET=utf8mb4', $wpdb->get_charset_collate(), $this->sql );
-		}
+		$sql       = str_replace( array( '#__', 'IF NOT EXISTS ', '`', 'PRIMARY KEY (' ), array( $wpdb->prefix, '', '', 'PRIMARY KEY  (' ), (string) $sql );
+		$this->sql = str_replace( 'DEFAULT CHARSET=utf8mb4', $wpdb->get_charset_collate(), $sql );
 	}
 
-	/** Run it. */
+	/** Create or update the table. */
 	public function execute() {
-		global $wpdb;
-		$wpdb->query( $this->sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery
+		if ( false === strpos( $this->sql, 'CREATE TABLE' ) ) {
+			return;
+		}
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		dbDelta( $this->sql );
 	}
 }
