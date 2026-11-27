@@ -4,3 +4,7 @@ composer.lock
 .DS_Store
 tests/received.jsonl
 tests/secrets.json
+apps/zapier/node_modules/
+apps/zapier/build/
+apps/zapier/.env
+apps/zapier/*.zip

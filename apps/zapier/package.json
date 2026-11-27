@@ -1,0 +1,20 @@
+{
+  "name": "hikashop-zapier-app",
+  "version": "1.0.0",
+  "description": "The HikaShop app on Zapier. Talks to the HikaShop for Zapier plugin (Joomla and WordPress).",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "jest --testTimeout 30000 --runInBand"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

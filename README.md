@@ -14,6 +14,8 @@ WordPress 6.5+, PHP 7.4+. Nothing changes in HikaShop itself.
 
 ## Layout
 
+- `apps/zapier/`: the HikaShop app on Zapier (Platform CLI), see its README. The Make app goes in `apps/make/`.
+
 - `core/`: platform-free code (routes, auth, webhooks, serializers). Never names Joomla or WordPress.
 - `joomla/`, `wordpress/`: the adapters (request in, JSON out, settings, HikaShop event listeners).
 - `build/build.php`: makes the six zips. The source says "automation" everywhere; each
