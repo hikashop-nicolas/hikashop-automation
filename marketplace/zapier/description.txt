@@ -1,0 +1,50 @@
+<div class="hikashop_product_content">
+<div id="product_features">
+	<p><b>HikaShop for Zapier</b> is a free extension, for Joomla and for WordPress, which connects your HikaShop shop to <a href="https://zapier.com" target="_blank" rel="noopener">Zapier</a>, and through Zapier to more than 7,000 services: Google Sheets, Slack, Gmail, Mailchimp, HubSpot, Xero, QuickBooks, Trello and many more. Your orders, customers, products and coupons start automations in these services, and these services can update your shop, without a line of code.</p>
+
+	<span class="blue_title">What you can automate</span>
+	<ul>
+		<li>Each paid order added to a Google Sheets or Excel spreadsheet.</li>
+		<li>A Slack or Microsoft Teams message to your team for each new order.</li>
+		<li>A welcome coupon created for each new customer, and sent by email.</li>
+		<li>New customers added to your Mailchimp, Brevo or Klaviyo list.</li>
+		<li>An email to your supplier when a product runs low.</li>
+		<li>The stock of your products updated from your warehouse sheet.</li>
+		<li>An invoice in Xero or QuickBooks for each paid order.</li>
+		<li>Orders marked as shipped, with the HikaShop email to the customer, when your shipping tool sends the parcel.</li>
+		<li>Customers created from Typeform, Google Forms or your CRM.</li>
+	</ul>
+
+	<span class="blue_title">Features</span>
+	<ul>
+		<li>7 instant triggers: new order, order paid, order status changed (optionally to one status only), new customer, new product, product low stock and new coupon. Your shop sends them to Zapier the moment they happen.</li>
+		<li>6 actions: create a product, update the stock of a product or variant (set, add or subtract), update its price, change the status of an order (with or without the email to the customer), create or update a customer with their address, and create a coupon.</li>
+		<li>4 searches: find an order, a product, a customer or a coupon, and create the customer or the product when it is not found.</li>
+		<li>Each trigger gives the whole record: the order with its customer, addresses, products, totals and a link to it in your backend.</li>
+		<li>Connected in one minute: copy the API URL and the API key of the plugin settings into Zapier.</li>
+		<li>Sent after the page is shown, so the checkout is not slowed down, and tried again for up to 12 hours if Zapier cannot be reached.</li>
+		<li>Every call to Zapier is signed, and Zapier only gets in with your API key.</li>
+		<li>The list of the Zaps that listen to your shop, with their last call, in the plugin settings.</li>
+		<li>The same plugin on Joomla and on WordPress, for all the editions of HikaShop.</li>
+		<li>Free and open source (GPL), on <a href="https://github.com/hikashop-nicolas/hikashop-automation" target="_blank" rel="noopener">GitHub</a>.</li>
+	</ul>
+
+	<span class="blue_title">Preview</span>
+	<a href="/images/marketplace/zapier_editor.png" rel="shadowbox[hikashop]"><img src="/images/marketplace/zapier_editor.png" alt="A Zap in the Zapier editor: a HikaShop New Customer trigger followed by the HikaShop Create Coupon action" style="max-width:100%; margin:10px 0; cursor:zoom-in;" /></a>
+	<a href="/images/marketplace/zapier_joomla.png" rel="shadowbox[hikashop]"><img src="/images/marketplace/zapier_joomla.png" alt="The plugin settings on Joomla: the API URL, the triggers in use and the API key" style="max-width:100%; margin:10px 0; cursor:zoom-in;" /></a>
+	<a href="/images/marketplace/zapier_wordpress.png" rel="shadowbox[hikashop]"><img src="/images/marketplace/zapier_wordpress.png" alt="The plugin settings on WordPress, under Settings, HikaShop for Zapier" style="max-width:100%; margin:10px 0; cursor:zoom-in;" /></a>
+</div>
+<div id="product_use"><span class="blue_title">Use</span>
+	<ul>
+		<li>Requires HikaShop, on Joomla 4, 5 or 6, or on WordPress 6.5 or newer</li>
+		<li>Requires PHP 7.4 minimum</li>
+		<li>Requires a <a href="https://zapier.com" target="_blank" rel="noopener">Zapier</a> account (the free plan of Zapier is enough for two-step Zaps)</li>
+		<li>Free</li>
+		<li>No limit of time</li>
+		<li>No limit of use</li>
+	</ul>
+</div>
+<div id="changelog"><span class="blue_title">Changelog</span>
+	<p>The changes of each version are listed on its <a href="https://github.com/hikashop-nicolas/hikashop-automation/releases" target="_blank" rel="noopener">release page</a>.</p>
+</div>
+</div>

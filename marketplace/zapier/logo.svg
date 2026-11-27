@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#FFFFFF"/>
+  <g transform="translate(18,40) scale(1.0)">
+    <circle cx="48" cy="48" r="46" fill="#297EBA"/>
+    <g fill="#FBE8D4">
+      <rect x="46" y="14" width="4" height="14" rx="2" transform="rotate(0 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" opacity="0.5" transform="rotate(45 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" transform="rotate(90 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" opacity="0.5" transform="rotate(135 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" transform="rotate(180 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" opacity="0.5" transform="rotate(225 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" transform="rotate(270 48 48)"/>
+      <rect x="46" y="14" width="4" height="14" rx="2" opacity="0.5" transform="rotate(315 48 48)"/>
+    </g>
+    <circle cx="48" cy="48" r="14" fill="#FBE8D4"/>
+  </g>
+  <circle cx="140" cy="88" r="41" fill="#FF4F00" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M 146,58 L 124,92 H 139 L 133,118 L 157,82 H 141 Z" fill="#FFFFFF"/>
+  <text x="100" y="165" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2937">HikaShop for Zapier</text>
+</svg>
